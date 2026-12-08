@@ -1,0 +1,23 @@
+Unauthenticated GET: HTTP 401
+Wrong password: HTTP 401
+Student login: HTTP 200
+Student list: HTTP 200
+Student list: 6 own records
+Purpose length 2: HTTP 400
+Purpose length 3: HTTP 201
+Purpose length 4: HTTP 201
+Purpose length 199: HTTP 201
+Purpose length 200: HTTP 201
+Purpose length 201: HTTP 400
+Staff login: HTTP 200
+Staff list: HTTP 200
+Staff sees 16 records after four valid creates
+Staff create: HTTP 201
+Reject skip: HTTP 400
+Advance: HTTP 200
+Student edit denied: HTTP 403
+Staff delete: HTTP 200
+Deleted lookup: HTTP 404
+D01: Boolean document_type_id accepted: HTTP 201; {"id":18,"reference":"DT-615021334640","student_id":1,"document_type_id":1,"purpose":"Exploratory","created_date":"2026-12-08","estimated_date":"2026-12-10","status":"Pending","claim_date":null,"document_type":"Enrollment Certificate","student":"student_demo"}
+D02: Boolean student_id accepted by staff: HTTP 201; {"id":19,"reference":"DT-417065117446","student_id":1,"document_type_id":1,"purpose":"Exploratory","created_date":"2026-12-08","estimated_date":"2026-12-10","status":"Pending","claim_date":null,"document_type":"Enrollment Certificate","student":"student_demo"}
+D03: Invalid report date accepted: HTTP 200; {"date":"not-a-date","count":0}

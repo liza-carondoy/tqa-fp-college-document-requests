@@ -1,15 +1,1 @@
-{
-  "name": "docutrack",
-  "version": "0.2.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "preview": "node preview.mjs"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "vite": "^6.0.0"
-  }
-}
+{"name":"docutrack","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"dev":"node server.mjs","test":"node --test ../tests/unit/*.test.mjs","setup":"node seed.mjs","reset":"node seed.mjs --reset"}}

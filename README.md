@@ -1,34 +1,39 @@
 # DocuTrack
-
 College Document Request Management System — IT-TESTQUA31 Final Project
 
 ## Scenario
-Scenario 6: College office (document requests). Proposed target: University of Cebu Registrar’s Office. This is a standalone academic prototype using fictional records only.
+Scenario 6: College office (document requests). Proposed target: University of Cebu Registrar's Office. Standalone academic prototype, fictional data only.
 
 ## Team
-
 | Full name | GitHub username | Role |
 | --- | --- | --- |
 | Carondoy, Liza N. | liza-carondoy | Test Lead; Developer; Manual and Non-Functional Tester; Automation Tester |
 
-## Milestone 1
-Proposal: [FP-M1-Carondoy.pdf](docs/FP-M1-Carondoy.pdf). Solo project under the November 30 update.
+## Milestones
+- [M1 proposal](docs/FP-M1-Carondoy.pdf)
+- [M2 requirements and design](docs/FP-M2-Carondoy.pdf)
+- [M3 test plan and RTM](docs/FP-M3-Carondoy.pdf)
+- M4: version 1 system, unit testing and manual evidence. [Manual guide](docs/m4-manual-guide.md).
 
-## Planned stack
-React (Vite), Node.js, Express, SQLite, Vitest, Robot Framework/SeleniumLibrary, Postman and Lighthouse.
+## Implementation and stack adjustment
+M1/M2 proposed React/Vite, Express and Vitest. Because npm registry was unreachable in the build environment, M4 uses plain JavaScript/HTML/CSS, Node.js built-in HTTP and test runner, and SQLite via `node:sqlite`. No external packages required. M2 remains preserved in tag m2. This is a proposed implementation change for instructor review; the functional requirements remain unchanged. Robot Framework, Postman and Lighthouse remain planned.
 
-## How to run
-M2 home page skeleton (Node.js 18+):
+## How to run (Windows lab PC)
+Requires Node.js 22.13+ (or newer supported version). In VS Code open the repository, then right-click app and choose Open in Integrated Terminal.
 
 ```sh
-cd app
-npm install
+node -v
+npm run setup
 npm run dev
 ```
-Open http://127.0.0.1:5173/. If npm registry access is unavailable, run `npm run preview` from app/ instead (dependency-free Node preview of the same home content). Stop with Ctrl+C. M2 preview only; backend, database and tests are planned for later milestones.
 
-## Milestone 2
-[Requirements and system design](docs/FP-M2-Carondoy.pdf). Editable design sources: `docs/m2-source/`. Evidence: `evidence/m2/home-preview.png` (browser rendering of HTTP response from preview server).
+Setup seeds 12 fictional records on a fresh database and prints locally generated passwords for `student_demo`, `student_other`, `staff_demo`. Keep passwords private; do not screenshot setup output. Open http://127.0.0.1:5173/. Student and staff roles have separate permissions. Stop with Ctrl+C. `npm run setup` can show the same local credentials again. Reset only with server stopped: `npm run reset` (deletes local fictional requests and reseeds).
+
+## Unit tests
+From app: `npm test` (six tests). No install needed. Evidence from build environment is in `evidence/m4/unit-run-container.txt`; capture a local passing screenshot for submission.
+
+## API
+Same origin: POST /api/login, POST /api/logout; authenticated GET/POST /api/requests; GET/PUT/DELETE /api/requests/:id (role restrictions); GET /api/report?date=YYYY-MM-DD (staff). JSON fields: document_type_id, purpose, student_id (staff only), status and claim_date (staff updates). Cookie session, local-only server. Prototype not intended for production.
 
 ## Privacy
-Use fictional data only. Do not commit passwords, API keys, database connection strings or personal records.
+Never commit `.env.local`, SQLite files, passwords, cookies or API keys. Existing .gitignore excludes .env.* and *.sqlite. No real student records. Do not capture setup credentials in evidence.
