@@ -37,3 +37,6 @@ Same origin: POST /api/login, POST /api/logout; authenticated GET/POST /api/requ
 
 ## Privacy
 Never commit `.env.local`, SQLite files, passwords, cookies or API keys. Existing .gitignore excludes .env.* and *.sqlite. No real student records. Do not capture setup credentials in evidence.
+
+## Milestone 5 — Automated and non-functional tests
+See [M5 execution guide](docs/m5-execution-guide.md) for complete sequence and evidence filenames. From repository root, install Python dependencies with `py -m pip install -r tests/robot/requirements.txt`. Start isolated fixture with `node tests/prepare-m5.mjs` (port 5174, 50 fake records; does not alter M4). In a second terminal run `py -m robot --outputdir evidence/m5/nf-run tests/robot/nonfunctional.robot` FIRST, then `py -m robot --outputdir evidence/m5 tests/robot/docutrack.robot`. Use Chrome Lighthouse and Postman desktop as described in guide. Import public collection and placeholder environment from `tests/postman/`. Generated secrets.robot and DocuTrack.local.json must never be committed. `node tests/check-m5-evidence.mjs` checks text evidence for current fixture passwords; inspect screenshots and tokens manually. On Windows PowerShell, use `npm.cmd` in place of `npm` for M4 commands if scripts are blocked. M5 results are pending until actual execution; no fabricated evidence.

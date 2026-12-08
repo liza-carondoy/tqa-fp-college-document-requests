@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.3 on win32)" generated="2026-12-08T17:00:21.548869" rpa="false" schemaversion="5">
+<suite id="s1" name="Nonfunctional" source="C:\Users\hi\Downloads\tqa-fp-college-document-requests\tests\robot\nonfunctional.robot">
+<test id="s1-t1" name="TC-NF01 Staff List Load With 50 Records" line="11">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:22.210290" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5174/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-08T17:00:22.209522" elapsed="10.457786"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1440</arg>
+<arg>950</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-08T17:00:32.668656" elapsed="0.396323"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:username</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.065348" elapsed="0.175310"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:33.247824" level="INFO">Typing text 'staff_demo' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>staff_demo</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.247502" elapsed="0.121328"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:33.369533" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-08T17:00:33.404716" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${STAFF_PASSWORD}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.369194" elapsed="0.104291"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:33.474082" level="INFO">Clicking button 'css:#login-form button'.</msg>
+<arg>css:#login-form button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.473817" elapsed="0.083298"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:33.558663" level="INFO">Verifying element 'id:count' contains exact text '50 request(s)'.</msg>
+<msg time="2026-12-08T17:00:33.722041" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-08T17:00:33.722229" level="FAIL">Element with locator 'id:count' not found.</msg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="FAIL" start="2026-12-08T17:00:33.558406" elapsed="0.167005">Element with locator 'id:count' not found.</status>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:33.926417" level="INFO">Verifying element 'id:count' contains exact text '50 request(s)'.</msg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.925880" elapsed="0.036689"/>
+</kw>
+<arg>10s</arg>
+<arg>200ms</arg>
+<arg>Element Text Should Be</arg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.557666" elapsed="0.405047"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-08T17:00:33.963530" level="INFO">${times} = []</msg>
+<var>${times}</var>
+<doc>Creates and returns a list containing the given items.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.963064" elapsed="0.000517"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-12-08T17:00:33.964310" elapsed="0.040774"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.006573" level="INFO">Verifying element 'id:count' contains exact text '50 request(s)'.</msg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.006147" elapsed="0.048358"/>
+</kw>
+<arg>10s</arg>
+<arg>100ms</arg>
+<arg>Element Text Should Be</arg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.005384" elapsed="0.049241"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.055063" level="INFO">Executing JavaScript:
+return performance.now();
+Without any arguments.</msg>
+<msg time="2026-12-08T17:00:34.061994" level="INFO">${ms} = 92.69999998807907</msg>
+<var>${ms}</var>
+<arg>return performance.now();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.054867" elapsed="0.007197"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${times}</arg>
+<arg>${ms}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.062286" elapsed="0.000333"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Run ${i + 1}: ${ms} ms (50 records)</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.062802" elapsed="0.000571"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.243452" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="NF01-run-1.png"&gt;&lt;img src="NF01-run-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>${OUTPUT DIR}${/}NF01-run-${i + 1}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.063603" elapsed="0.179974"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-12-08T17:00:33.964151" elapsed="0.279518"/>
+</iter>
+<iter>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.244045" elapsed="0.029949"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.275666" level="INFO">Verifying element 'id:count' contains exact text '50 request(s)'.</msg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.274807" elapsed="0.040990"/>
+</kw>
+<arg>10s</arg>
+<arg>100ms</arg>
+<arg>Element Text Should Be</arg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.274257" elapsed="0.041679"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.316339" level="INFO">Executing JavaScript:
+return performance.now();
+Without any arguments.</msg>
+<msg time="2026-12-08T17:00:34.320847" level="INFO">${ms} = 70.60000002384186</msg>
+<var>${ms}</var>
+<arg>return performance.now();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.316161" elapsed="0.004737"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${times}</arg>
+<arg>${ms}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.321090" elapsed="0.000247"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Run ${i + 1}: ${ms} ms (50 records)</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.321688" elapsed="0.000515"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.458429" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="NF01-run-2.png"&gt;&lt;img src="NF01-run-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>${OUTPUT DIR}${/}NF01-run-${i + 1}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.322415" elapsed="0.136127"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-12-08T17:00:34.243889" elapsed="0.214735"/>
+</iter>
+<iter>
+<kw name="Reload Page" owner="SeleniumLibrary">
+<doc>Simulates user reloading page.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.458957" elapsed="0.029090"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.489602" level="INFO">Verifying element 'id:count' contains exact text '50 request(s)'.</msg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.489294" elapsed="0.034923"/>
+</kw>
+<arg>10s</arg>
+<arg>100ms</arg>
+<arg>Element Text Should Be</arg>
+<arg>id:count</arg>
+<arg>50 request(s)</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.488573" elapsed="0.035764"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.524729" level="INFO">Executing JavaScript:
+return performance.now();
+Without any arguments.</msg>
+<msg time="2026-12-08T17:00:34.532847" level="INFO">${ms} = 68.80000001192093</msg>
+<var>${ms}</var>
+<arg>return performance.now();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.524559" elapsed="0.008345"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${times}</arg>
+<arg>${ms}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.533098" elapsed="0.000240"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Run ${i + 1}: ${ms} ms (50 records)</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.533504" elapsed="0.000717"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:34.673566" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="NF01-run-3.png"&gt;&lt;img src="NF01-run-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>${OUTPUT DIR}${/}NF01-run-${i + 1}.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.534632" elapsed="0.139049"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-12-08T17:00:34.458808" elapsed="0.214956"/>
+</iter>
+<var>${i}</var>
+<value>3</value>
+<status status="PASS" start="2026-12-08T17:00:33.963798" elapsed="0.710030"/>
+</for>
+<for flavor="IN">
+<iter>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${ms} &lt; 3000</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.674534" elapsed="0.000481"/>
+</kw>
+<var name="${ms}">92.69999998807907</var>
+<status status="PASS" start="2026-12-08T17:00:34.674371" elapsed="0.000714"/>
+</iter>
+<iter>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${ms} &lt; 3000</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.675348" elapsed="0.000343"/>
+</kw>
+<var name="${ms}">70.60000002384186</var>
+<status status="PASS" start="2026-12-08T17:00:34.675213" elapsed="0.000542"/>
+</iter>
+<iter>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${ms} &lt; 3000</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.676096" elapsed="0.000441"/>
+</kw>
+<var name="${ms}">68.80000001192093</var>
+<status status="PASS" start="2026-12-08T17:00:34.675873" elapsed="0.000734"/>
+</iter>
+<var>${ms}</var>
+<value>@{times}</value>
+<status status="PASS" start="2026-12-08T17:00:34.674157" elapsed="0.002511"/>
+</for>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-08T17:00:34.677065" elapsed="6.369708"/>
+</kw>
+<status status="PASS" start="2026-12-08T17:00:22.208008" elapsed="18.841126"/>
+</test>
+<test id="s1-t2" name="TC-NF05 Signed Out Session Security" line="32">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:41.050708" level="INFO">Opening browser 'chrome' to base url 'http://127.0.0.1:5174/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-08T17:00:41.050447" elapsed="2.001363"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:username</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.052381" elapsed="0.048355"/>
+</kw>
+<kw name="Execute Async Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.101687" level="INFO">Executing Asynchronous JavaScript:
+const done=arguments[arguments.length-1]; fetch('/api/requests').then(r=&gt;done(r.status)).catch(()=&gt;done(0));
+Without any arguments.</msg>
+<msg time="2026-12-08T17:00:43.112431" level="INFO">${before} = 401</msg>
+<var>${before}</var>
+<arg>const done=arguments[arguments.length-1]; fetch('/api/requests').then(r=&gt;done(r.status)).catch(()=&gt;done(0));</arg>
+<doc>Executes asynchronous JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.101366" elapsed="0.011136"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-08T17:00:43.113567" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${before}</arg>
+<arg>401</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.112998" elapsed="0.000661"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.114366" level="INFO">Typing text 'student_demo' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>student_demo</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.114026" elapsed="0.158606"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.273598" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-08T17:00:43.317067" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.273258" elapsed="0.122601"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.396736" level="INFO">Clicking button 'css:#login-form button'.</msg>
+<arg>css:#login-form button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.396300" elapsed="0.208031"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:request-form</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.605221" elapsed="0.226252"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.832155" level="INFO">Clicking button 'id:logout'.</msg>
+<arg>id:logout</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.831904" elapsed="0.074112"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:username</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.906622" elapsed="0.016190"/>
+</kw>
+<kw name="Execute Async Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:43.923507" level="INFO">Executing Asynchronous JavaScript:
+const done=arguments[arguments.length-1]; fetch('/api/requests').then(r=&gt;done(r.status)).catch(()=&gt;done(0));
+Without any arguments.</msg>
+<msg time="2026-12-08T17:00:43.932428" level="INFO">${after} = 401</msg>
+<var>${after}</var>
+<arg>const done=arguments[arguments.length-1]; fetch('/api/requests').then(r=&gt;done(r.status)).catch(()=&gt;done(0));</arg>
+<doc>Executes asynchronous JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.923222" elapsed="0.009267"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-08T17:00:43.933752" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${after}</arg>
+<arg>401</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.933192" elapsed="0.000664"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>TC-NF05 before=${before}, after=${after}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.934299" elapsed="0.000509"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-08T17:00:44.049384" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="NF05-signed-out.png"&gt;&lt;img src="NF05-signed-out.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>${OUTPUT DIR}${/}NF05-signed-out.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-08T17:00:43.935111" elapsed="0.114391"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-08T17:00:44.049947" elapsed="6.422208"/>
+</kw>
+<status status="PASS" start="2026-12-08T17:00:41.049715" elapsed="9.422701"/>
+</test>
+<status status="PASS" start="2026-12-08T17:00:21.550739" elapsed="28.922763"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Nonfunctional" id="s1" pass="2" fail="0" skip="0">Nonfunctional</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

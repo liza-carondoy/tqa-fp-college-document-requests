@@ -1,0 +1,310 @@
+{
+  "info": {
+    "name": "DocuTrack M5 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Setup - Student login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"student_demo\", \"password\": \"{{studentPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Student session\", () => { const j=pm.response.json(); pm.expect(j.username).to.eql(\"student_demo\"); pm.expect(j.role).to.eql(\"Student\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API01 GET scoped requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const j=pm.response.json();",
+              "pm.test(\"Only own records\", () => { pm.expect(j).to.be.an(\"array\").that.is.not.empty; pm.expect(j.every(r=>r.student===\"student_demo\")).to.be.true; });",
+              "pm.collectionVariables.set(\"beforeCount\",j.length); pm.collectionVariables.set(\"oldRefs\",JSON.stringify(j.map(r=>r.reference)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API02 POST valid request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document_type_id\": 1, \"purpose\": \"Scholarship\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const j=pm.response.json();",
+              "pm.test(\"Created record fields and unique reference\", () => { pm.expect(j.reference).to.match(/^DT-\\d{12}$/); pm.expect(JSON.parse(pm.collectionVariables.get(\"oldRefs\"))).not.to.include(j.reference); pm.expect(j.student).to.eql(\"student_demo\"); pm.expect(j.status).to.eql(\"Pending\"); pm.expect(j.purpose).to.eql(\"Scholarship\"); const d=new Date(j.created_date+\"T00:00:00Z\"); d.setUTCDate(d.getUTCDate()+2); pm.expect(j.estimated_date).to.eql(d.toISOString().slice(0,10)); });",
+              "pm.collectionVariables.set(\"createdRef\",j.reference);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API02 GET persistence",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const j=pm.response.json();",
+              "pm.test(\"New record persisted exactly once\", () => {pm.expect(j.length).to.eql(Number(pm.collectionVariables.get(\"beforeCount\"))+1); pm.expect(j.filter(r=>r.reference===pm.collectionVariables.get(\"createdRef\"))).to.have.lengthOf(1);});",
+              "pm.collectionVariables.set(\"validCount\",j.length);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API03 POST invalid purpose",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document_type_id\": 1, \"purpose\": \"AA\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Purpose validation error\",()=>pm.expect(pm.response.json().error).to.include(\"3\u2013200\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API03 GET unchanged count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Invalid purpose saved nothing\",()=>pm.expect(pm.response.json()).to.have.lengthOf(Number(pm.collectionVariables.get(\"validCount\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API05 POST unsupported type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document_type_id\": 999999, \"purpose\": \"Scholarship\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Unsupported type validation error\",()=>pm.expect(pm.response.json().error).to.eql(\"Select a supported document type.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API05 GET unchanged count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Unsupported type saved nothing\",()=>pm.expect(pm.response.json()).to.have.lengthOf(Number(pm.collectionVariables.get(\"validCount\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cleanup - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Logged out\",()=>pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-API04 GET unauthenticated",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/requests"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"No records returned\",()=>{const j=pm.response.json();pm.expect(j.error).to.eql(\"Sign in required.\");pm.expect(j).not.to.be.an(\"array\");});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": []
+}
